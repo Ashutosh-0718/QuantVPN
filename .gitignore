@@ -1,0 +1,11 @@
+build/
+*.o
+*.a
+*.so
+compile_commands.json
+
+# Never commit real configs or key material
+server.conf
+client.conf
+*.key
+*.pem

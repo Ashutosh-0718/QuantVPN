@@ -1,0 +1,64 @@
+qvpn-bench: iters=1000 hs-iters=300 channel-window=1500 ms pinned-cpu=0 run1
+
+== primitives (single call, wall time) ==
+operation                                          n   median us     mean us      p95 us      min us  stddev us  note
+X25519 keygen                                   1000        32.4        33.2        34.3        31.7        4.4  pub 32 B
+X25519 shared secret (DH)                       1000        66.0        71.7        89.7        62.3       40.1  
+classical KEX, one side (keygen + DH)           1000        99.9       103.0       118.1        98.5        8.7  = what each peer does
+ML-KEM-512 keygen                               1000         4.1         4.3         4.4         4.0        1.3  pk 800 B
+ML-KEM-512 encapsulate                          1000         4.5         4.7         5.3         4.4        1.4  ct 768 B
+ML-KEM-512 decapsulate                          1000         5.8         5.9         6.1         5.7        1.2  
+ML-KEM-768 keygen                               1000         6.9         7.3         8.1         6.7        2.7  pk 1184 B
+ML-KEM-768 encapsulate                          1000         7.0         7.3         7.6         6.9        1.5  ct 1088 B
+ML-KEM-768 decapsulate                          1000         8.9         9.1         9.2         8.7        1.9  
+ML-KEM-1024 keygen                              1000         9.0         9.4         9.9         8.8        2.4  pk 1568 B
+ML-KEM-1024 encapsulate                         1000         9.3         9.7        10.0         9.2        1.8  ct 1568 B
+ML-KEM-1024 decapsulate                         1000        11.9        12.6        14.3        11.7        2.4  
+ML-DSA-44 keygen                                1000        13.0        13.5        14.7        12.6        2.7  pk 1312 B
+ML-DSA-44 sign                                  1000        34.6        43.4        95.0        19.7       26.9  sig 2420 B
+ML-DSA-44 verify                                1000        13.5        14.1        14.8        13.2        2.9  
+ML-DSA-65 keygen                                1000        22.6        25.9        32.7        20.8        8.1  pk 1952 B
+ML-DSA-65 sign                                  1000        61.0        78.2       180.3        29.5       51.9  sig 3309 B
+ML-DSA-65 verify                                1000        21.2        22.0        23.5        21.0        2.8  
+ML-DSA-87 keygen                                1000        33.4        38.7        51.5        32.5       69.4  pk 2592 B
+ML-DSA-87 sign                                  1000        70.4        85.3       175.3        44.4       44.7  sig 4627 B
+ML-DSA-87 verify                                1000        32.9        33.9        38.6        32.3        3.7  
+hkdf-sha384 (48 B out)                          4000         3.4         3.5         3.5         3.3        1.9  
+hkdf-sha512 (48 B out)                          4000         3.4         3.9         3.4         3.3       23.5  
+full key schedule (DeriveKeyBlock, hybrid)      2000        24.1        24.9        26.3        23.9        4.6  8 HKDF expansions
+
+== handshake: real ClientHandshake/ServerHandshake, in process, no network, cookie round trip NOT included ==
+operation                                          n   median us     mean us      p95 us      min us  stddev us  note
+pqc ML-KEM-768 / ML-DSA-65 | total               300       212.6       224.9       315.6       174.9       43.8  msgs 256+4545+1146+58 = 6005 B
+pqc ML-KEM-768 / ML-DSA-65 | client CPU          300        79.8        82.0        96.6        78.0        6.2  
+pqc ML-KEM-768 / ML-DSA-65 | server CPU          300       130.4       141.9       232.5        95.6       43.0  
+hybrid X25519+ML-KEM-768 / ML-DSA-65 (default) | total     300       423.4       436.5       532.2       378.1       50.9  msgs 256+4577+1146+58 = 6037 B
+hybrid X25519+ML-KEM-768 / ML-DSA-65 (default) | client CPU     300       183.7       188.1       214.7       175.9       10.2  
+hybrid X25519+ML-KEM-768 / ML-DSA-65 (default) | server CPU     300       233.8       245.9       336.9       196.5       46.6  
+pqc ML-KEM-512 / ML-DSA-65 | total               300       198.4       210.6       315.5       160.9       48.3  msgs 256+4161+826+58 = 5301 B
+pqc ML-KEM-512 / ML-DSA-65 | client CPU          300        74.3        76.3        90.8        72.9        5.3  
+pqc ML-KEM-512 / ML-DSA-65 | server CPU          300       119.0       132.8       234.5        86.8       47.2  
+pqc ML-KEM-1024 / ML-DSA-65 | total              300       223.5       237.3       326.3       189.1       45.7  msgs 256+4929+1626+58 = 6869 B
+pqc ML-KEM-1024 / ML-DSA-65 | client CPU         300        84.8        87.5       101.8        83.1        6.8  
+pqc ML-KEM-1024 / ML-DSA-65 | server CPU         300       135.6       148.8       238.8       104.3       44.7  
+hybrid X25519+ML-KEM-1024 / ML-DSA-65 | total     300       436.8       448.7       546.5       393.4       48.5  msgs 256+4961+1626+58 = 6901 B
+hybrid X25519+ML-KEM-1024 / ML-DSA-65 | client CPU     300       189.6       195.5       221.4       185.2       18.2  
+hybrid X25519+ML-KEM-1024 / ML-DSA-65 | server CPU     300       241.4       251.3       338.3       205.7       43.5  
+hybrid-768 / ML-DSA-44 | total                   300       385.4       392.9       449.4       356.8       29.5  msgs 256+3688+1146+58 = 5148 B
+hybrid-768 / ML-DSA-44 | client CPU              300       173.0       177.6       195.4       170.2       10.6  
+hybrid-768 / ML-DSA-44 | server CPU              300       206.0       213.5       268.7       185.3       26.0  
+hybrid-768 / ML-DSA-87 | total                   300       456.6       470.5       566.3       412.4       56.2  msgs 256+5895+1146+58 = 7355 B
+hybrid-768 / ML-DSA-87 | client CPU              300       199.1       204.1       229.8       194.7       12.1  
+hybrid-768 / ML-DSA-87 | server CPU              300       249.9       263.0       351.2       215.9       48.2  
+hybrid-768 / ML-DSA-65 + ChaCha20 + HKDF-SHA-512 | total     300       432.1       467.4       638.7       380.4      117.3  msgs 256+4577+1146+58 = 6037 B
+hybrid-768 / ML-DSA-65 + ChaCha20 + HKDF-SHA-512 | client CPU     300       187.0       202.6       280.7       180.4       40.6  
+hybrid-768 / ML-DSA-65 + ChaCha20 + HKDF-SHA-512 | server CPU     300       241.5       260.2       384.5       198.2       66.1  
+
+== data channel: SecureChannel Protect + Open, one thread, in process (packets/s counts one seal+open pair) ==
+cipher / payload                     ns/pair      pairs/s payload MB/s   wire B/pkt overhead B
+aes-256-gcm / 64 B                      1494       669338         42.8          100         36
+aes-256-gcm / 512 B                     1598       625781        320.4          548         36
+aes-256-gcm / 1400 B                    1788       559143        782.8         1436         36
+chacha20-poly1305 / 64 B                2957       338161         21.6          100         36
+chacha20-poly1305 / 512 B               3534       282945        144.9          548         36
+chacha20-poly1305 / 1400 B              4617       216571        303.2         1436         36

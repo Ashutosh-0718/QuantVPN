@@ -1,0 +1,50 @@
+
+=== mode=hybrid cipher=aes-256-gcm ===
+  establishment (30x): handshake median 2.4 ms (p95 3.7), start->TUN up median 8.7 ms
+  rep 1 tcp_up      1244.1 Mbit/s {'retransmits': 47537}
+  rep 1 tcp_down    1151.4 Mbit/s {'retransmits': 37299}
+  rep 1 udp_200M     200.0 Mbit/s {'lost_percent': 8.32168209830242, 'jitter_ms': 0.03328960323293586}
+  rep 1 udp_600M     599.9 Mbit/s {'lost_percent': 57.70240104970917, 'jitter_ms': 0.000785337693466558}
+  rep 2 tcp_up      1209.8 Mbit/s {'retransmits': 45001}
+  rep 2 tcp_down    1302.8 Mbit/s {'retransmits': 34527}
+  rep 2 udp_200M     200.0 Mbit/s {'lost_percent': 3.245412981651927, 'jitter_ms': 0.0460187246157311}
+  rep 2 udp_600M     599.6 Mbit/s {'lost_percent': 60.515718615281514, 'jitter_ms': 0.3421390944601298}
+  rep 3 tcp_up      1231.2 Mbit/s {'retransmits': 39849}
+  rep 3 tcp_down    1365.1 Mbit/s {'retransmits': 42501}
+  rep 3 udp_200M     200.0 Mbit/s {'lost_percent': 1.8200147617418856, 'jitter_ms': 0.02587854313742313}
+  rep 3 udp_600M     599.9 Mbit/s {'lost_percent': 55.77188873265073, 'jitter_ms': 0.006003422490729028}
+  memory after tests: server {'VmHWM': 9176, 'VmRSS': 9176}, client {'VmHWM': 9160, 'VmRSS': 9160}
+
+=== mode=pqc cipher=aes-256-gcm ===
+  establishment (30x): handshake median 3.3 ms (p95 3.7), start->TUN up median 8.6 ms
+  rep 1 tcp_up      1151.6 Mbit/s {'retransmits': 40533}
+  rep 1 tcp_down    1132.4 Mbit/s {'retransmits': 35590}
+  rep 1 udp_200M     200.0 Mbit/s {'lost_percent': 7.568602271840815, 'jitter_ms': 0.014313974513635207}
+  rep 1 udp_600M     599.9 Mbit/s {'lost_percent': 57.72811918063315, 'jitter_ms': 0.006920743111845905}
+  rep 2 tcp_up      1298.1 Mbit/s {'retransmits': 51601}
+  rep 2 tcp_down    1024.1 Mbit/s {'retransmits': 58948}
+  rep 2 udp_200M     200.0 Mbit/s {'lost_percent': 4.265277711103644, 'jitter_ms': 0.001518629384753358}
+  rep 2 udp_600M     599.9 Mbit/s {'lost_percent': 39.69408696139183, 'jitter_ms': 0.00925427330666064}
+  rep 3 tcp_up      1181.1 Mbit/s {'retransmits': 56125}
+  rep 3 tcp_down    1277.0 Mbit/s {'retransmits': 42859}
+  rep 3 udp_200M     200.0 Mbit/s {'lost_percent': 5.93939393939394, 'jitter_ms': 0.02656151179094102}
+  rep 3 udp_600M     599.9 Mbit/s {'lost_percent': 60.96150576563422, 'jitter_ms': 0.067901864160266}
+  memory after tests: server {'VmHWM': 9144, 'VmRSS': 9144}, client {'VmHWM': 9096, 'VmRSS': 9096}
+
+=== mode=hybrid cipher=chacha20-poly1305 ===
+  establishment (30x): handshake median 3.3 ms (p95 3.6), start->TUN up median 7.5 ms
+  rep 1 tcp_up       892.1 Mbit/s {'retransmits': 36535}
+  rep 1 tcp_down     934.3 Mbit/s {'retransmits': 39708}
+  rep 1 udp_200M     200.0 Mbit/s {'lost_percent': 3.63872020737825, 'jitter_ms': 0.02457843062335653}
+  rep 1 udp_600M     599.9 Mbit/s {'lost_percent': 56.22227200537658, 'jitter_ms': 0.010090282651902057}
+  rep 2 tcp_up      1092.1 Mbit/s {'retransmits': 29986}
+  rep 2 tcp_down     940.0 Mbit/s {'retransmits': 22075}
+  rep 2 udp_200M     200.0 Mbit/s {'lost_percent': 13.14619349651063, 'jitter_ms': 0.03322296765885708}
+  rep 2 udp_600M     599.5 Mbit/s {'lost_percent': 61.0951982814144, 'jitter_ms': 0.13018040264546984}
+  rep 3 tcp_up       885.2 Mbit/s {'retransmits': 34039}
+  rep 3 tcp_down     795.8 Mbit/s {'retransmits': 37042}
+  rep 3 udp_200M     200.0 Mbit/s {'lost_percent': 21.516222524917342, 'jitter_ms': 0.024200870435471828}
+  rep 3 udp_600M     599.9 Mbit/s {'lost_percent': 55.39307166559655, 'jitter_ms': 0.014113671175736489}
+  memory after tests: server {'VmHWM': 8984, 'VmRSS': 8984}, client {'VmHWM': 8960, 'VmRSS': 8960}
+
+baseline TCP over the bare veth (no VPN): 16905 Mbit/s

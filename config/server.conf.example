@@ -1,0 +1,65 @@
+# quantum-safe-vpn server configuration (EXAMPLE - placeholders only)
+listen_port = 51820
+log_level = info
+tun_name = qvpn0
+tun_address = 10.8.0.1
+tun_prefix = 24
+mtu = 1400
+# Key-exchange modes you accept, most preferred first: hybrid (X25519 + ML-KEM-768, recommended), pqc (ML-KEM-768 only).
+# Classical-only is not available. The first entry that the client also offers is chosen.
+allowed_modes = hybrid
+# Persistent ML-DSA-65 identity. Generated on first start with mode 0600.
+# NEVER commit or share this file. Share only the PUBLIC key (printed at startup).
+identity_key_path = server_identity.key
+
+# Key rotation (Phase 10). Seconds / packets. Both sides enforce their own values.
+# (Comments must be on their own line: a '#' after a value is part of the value.)
+# Start a re-key after this many seconds in one key epoch:
+rekey_interval = 3600
+# ... or after this many packets sent in one epoch (minimum 16):
+rekey_after_packets = 1073741824
+# Hard end of the session in seconds, however often it was re-keyed:
+session_lifetime = 86400
+# Manual re-key of the running session: kill -USR1 <pid>
+
+# Routing / NAT is NOT done by this program. See docs/ROUTING.md and scripts/qvpn-server-nat.sh (opt-in, plan first).
+# tun_name, tun_address and tun_prefix above must match the --tun and --subnet you give that script.
+
+# ---- Phase 12: handshake front door (all values have safe defaults) ----
+# Require an address-validation cookie before any handshake work. Leave "yes" (see README: amplification).
+require_cookie = yes
+# Handshakes in progress at once, and how long each may take (seconds):
+max_half_open = 8
+handshake_timeout = 10
+# Rate limits, applied only to sources that proved they can receive at their address (per second):
+handshake_rate_per_source = 1
+handshake_rate_global = 20
+
+# ---- Phase 12: liveness (seconds; 0 = off; idle_timeout must be >= 3 x keepalive_interval) ----
+keepalive_interval = 25
+idle_timeout = 120
+
+# ---- Phase 12: protecting the identity key at rest (optional but recommended) ----
+# Path of a file (mode 0600, owned by the user running the server) holding a passphrase of 8+ characters.
+# With it set, a NEW key is created encrypted (scrypt + AES-256-GCM). Convert an existing plaintext key with:
+#   quantum-vpn-server --config server.conf --encrypt-key
+# identity_passphrase_file = /etc/qvpn/identity.pass
+
+# ---- Phase 12: process hardening / logging ----
+# Drop root after the TUN device and socket are open (requires starting as root). Needs a user that exists.
+# run_as_user = nobody
+# Lock all memory (mlockall) so keys are never swapped out; fails to start if the kernel refuses.
+lock_memory = no
+# Append logs to this file as well (created with mode 0600).
+# log_file = /var/log/qvpn-server.log
+# Replace "ip:port" peers in log output by a per-run pseudonym.
+redact_addresses = no
+
+# ---- Phase 13: crypto agility (all optional; the defaults below are what you get when the keys are absent) ----
+# Signature algorithm of a NEW identity key: ml-dsa-44 | ml-dsa-65 | ml-dsa-87. An existing key keeps its algorithm.
+# Clients pin the public key, whose length (2624 / 3904 / 5184 hex chars) tells them which algorithm to expect.
+# signature_algorithm = ml-dsa-65
+# Preference order, most preferred first. The SERVER's order decides among values the client also offers.
+# allowed_modes = hybrid                  # also: hybrid-512, hybrid-1024, pqc, pqc-512, pqc-1024
+# ciphers = aes-256-gcm                   # also: chacha20-poly1305
+# kdfs = hkdf-sha384                      # also: hkdf-sha512

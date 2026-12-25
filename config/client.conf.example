@@ -1,0 +1,41 @@
+# quantum-safe-vpn client configuration (EXAMPLE - placeholders only)
+server = SERVER_ADDRESS
+port = 51820
+log_level = info
+tun_name = qvpn0
+tun_address = 10.8.0.2
+tun_prefix = 24
+mtu = 1400
+# Modes this client offers AND accepts, most preferred first: hybrid, pqc. The client refuses any other selection.
+modes = hybrid
+# The server ML-DSA-65 PUBLIC key (hex, 3904 chars), printed by the server at first start.
+# Obtain it over a channel you trust. The client refuses to connect while this is a placeholder.
+server_public_key_hex = REPLACE_WITH_YOUR_SERVERS_ML_DSA_65_PUBLIC_KEY_HEX
+
+# Key rotation (Phase 10). Same meaning as on the server.
+rekey_interval = 3600
+rekey_after_packets = 1073741824
+session_lifetime = 86400
+# yes: when the session ends (lifetime, failed re-key, server CLOSE) perform a new handshake and keep the TUN device.
+reconnect = no
+# Manual re-key of the running session: kill -USR1 <pid>
+
+# Sending all traffic through the tunnel is NOT done by this program. See docs/ROUTING.md and scripts/qvpn-client-route.sh.
+# Note: the client only accepts decrypted packets addressed to tun_address.
+
+# ---- Phase 12 (all optional) ----
+# Liveness, seconds, 0 = off; idle_timeout must be >= 3 x keepalive_interval:
+keepalive_interval = 25
+idle_timeout = 120
+# Drop root once the TUN device is up (the handshake itself still runs before that point). Needs an existing user.
+# run_as_user = nobody
+lock_memory = no
+# log_file = /var/log/qvpn-client.log
+redact_addresses = no
+
+# ---- Phase 13: crypto agility (optional; defaults shown) ----
+# The client offers AND accepts only what is listed here. A server that selects anything else is refused.
+# modes = hybrid                          # also: hybrid-512, hybrid-1024, pqc, pqc-512, pqc-1024
+# ciphers = aes-256-gcm                   # also: chacha20-poly1305
+# kdfs = hkdf-sha384                      # also: hkdf-sha512
+# server_public_key_hex may be an ML-DSA-44, -65 or -87 public key (2624 / 3904 / 5184 hex characters).
