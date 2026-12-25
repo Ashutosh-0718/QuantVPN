@@ -81,7 +81,7 @@ config/                server.conf.example, client.conf.example
   sequence`, all authenticated. The receiver keeps a 2048-packet replay window and rejects duplicates, packets that
   are too old, wrong-session and malformed packets.
 * **Nonces from the sequence number.** No nonce is transmitted and none can repeat (details in [docs/cryptography.md](docs/cryptography.md)).
-* **Routing / NAT / firewall (Phase 11), all opt-in.** `scripts/qvpn-server-nat.sh` and `scripts/qvpn-client-route.sh`
+* **Routing / NAT / firewall , all opt-in.** `scripts/qvpn-server-nat.sh` and `scripts/qvpn-client-route.sh`
   show exactly what they will change (`plan`), change nothing without confirmation (`apply`), and undo exactly that
   (`down`). Server: `ip_forward`, masquerade, and one self-contained nftables table (anti-spoofing, tunnel clients may only
   reach the WAN, MSS clamp, optional host-access block). Client: server host route plus two split default routes. The
@@ -89,7 +89,7 @@ config/                server.conf.example, client.conf.example
   [docs/ROUTING.md](docs/ROUTING.md).
 * **Inner-packet validation.** Every decrypted packet must be well-formed IPv4; on the server its source must be inside the
   VPN subnet, on the client its destination must be the client's tunnel address. Anything else is dropped and counted.
-* **Key rotation (Phase 10).** Inside a running session the two sides run a fresh ML-KEM-768 (+ X25519 in hybrid mode)
+* **Key rotation .** Inside a running session the two sides run a fresh ML-KEM-768 (+ X25519 in hybrid mode)
   exchange and move to new keys without dropping the tunnel. Triggers: elapsed time (`rekey_interval`, default 1 h),
   packets sent (`rekey_after_packets`, default 2^30), or manually (`kill -USR1 <pid>` on either side). Lost
   messages are retransmitted, simultaneous re-keys resolve to one, the old keys stay receivable for 10 s and are then
